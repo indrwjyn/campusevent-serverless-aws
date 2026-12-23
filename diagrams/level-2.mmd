@@ -1,0 +1,8 @@
+flowchart LR
+  B["Browser / curl"] -->|"login"| COG["Cognito user pool"]
+  B -->|"Bearer JWT"| API["API Gateway + JWT authorizer<br/>api.indrwjyn.my.id"]
+  API --> E["Lambda events"]
+  API --> REG["Lambda register"]
+  API --> S["Lambda status"]
+  E --> DB[("DynamoDB")]
+  REG -->|"TransactWriteItems"| DB

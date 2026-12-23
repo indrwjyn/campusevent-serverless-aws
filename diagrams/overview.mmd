@@ -1,0 +1,10 @@
+flowchart LR
+  U["Browser"] -->|"app."| ALB["ALB + 2 EC2 Nginx"]
+  U -->|"login"| COG["Cognito"]
+  U -->|"api. + JWT"| API["API Gateway"]
+  API --> FN["Lambda events / register / status"]
+  FN --> DB[("DynamoDB")]
+  FN --> Q["SQS + DLQ"]
+  Q --> N["Lambda notifier"]
+  N --> SNS["SNS email"]
+  SCH["EventBridge Scheduler"] --> REM["Lambda reminder"] --> SNS

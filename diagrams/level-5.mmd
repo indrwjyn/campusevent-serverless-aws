@@ -1,0 +1,7 @@
+flowchart LR
+  SVC["Lambda, API Gateway, ALB, DynamoDB, SQS"] --> LOG["CloudWatch Logs"]
+  SVC --> MET["CloudWatch Metrics"]
+  LOG --> LI["Logs Insights"]
+  LOG -->|"metric filter"| MET
+  MET --> DASH["Dashboard"]
+  MET --> AL["Alarms"] --> SNS["SNS email"]

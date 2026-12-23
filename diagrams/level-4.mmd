@@ -1,0 +1,7 @@
+flowchart LR
+  B["Browser"] -->|"app.indrwjyn.my.id"| ALB["ALB<br/>80 to 443, /maintenance 503"]
+  subgraph VPC["VPC 10.0.0.0/16"]
+    ALB --> W1["web-1 Nginx<br/>AZ 3a"]
+    ALB --> W2["web-2 Nginx<br/>AZ 3b"]
+  end
+  B -->|"fetch"| API["api.indrwjyn.my.id<br/>API Gateway"]

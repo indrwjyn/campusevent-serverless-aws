@@ -1,0 +1,9 @@
+flowchart LR
+  REG["Lambda register"] --> Q["SQS registrations"]
+  Q -->|"batch 5"| N["Lambda notifier"]
+  Q -->|"3 failed receives"| DLQ["SQS DLQ"]
+  N --> DB[("DynamoDB NOTIF marker")]
+  N --> SNS["SNS notifications"]
+  SCH["EventBridge Scheduler"] --> REM["Lambda reminder"]
+  REM --> SNS
+  SNS --> M["Email"]

@@ -1,0 +1,3 @@
+flowchart LR
+  REG["Registrar DomaiNesia"] -->|"nameserver"| R53["Route 53 hosted zone"]
+  R53 -->|"CNAME validation"| ACM["ACM certificate<br/>apex + wildcard"]

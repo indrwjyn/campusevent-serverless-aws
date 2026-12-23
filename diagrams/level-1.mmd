@@ -1,0 +1,7 @@
+flowchart LR
+  C["Client"] --> API["API Gateway HTTP API"]
+  API -->|"/events"| E["Lambda events"]
+  API -->|"/status"| S["Lambda status"]
+  E --> DB[("DynamoDB + GSI1")]
+  E --> L["CloudWatch Logs"]
+  S --> L
