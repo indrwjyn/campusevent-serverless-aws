@@ -12,18 +12,9 @@ Event registration is quiet most of the time and spikes when it opens. The quota
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  U["Browser"] -->|"app."| ALB["ALB + 2 EC2 Nginx"]
-  U -->|"login"| COG["Cognito"]
-  U -->|"api. + JWT"| API["API Gateway"]
-  API --> FN["Lambda events / register / status"]
-  FN --> DB[("DynamoDB")]
-  FN --> Q["SQS + DLQ"]
-  Q --> N["Lambda notifier"]
-  N --> SNS["SNS email"]
-  SCH["EventBridge Scheduler"] --> REM["Lambda reminder"] --> SNS
-```
+![CampusEvent architecture on AWS](diagrams/architecture.png)
+
+Made with draw.io. Source: [architecture.drawio](diagrams/architecture.drawio).
 
 Per-level details: [docs/en/architecture.md](docs/en/architecture.md).
 
@@ -159,7 +150,7 @@ One request_id traced from register to notifier.
 campusevent-serverless-aws/
 ├── README.md, README.en.md
 ├── docs/id/, docs/en/
-├── diagrams/      Mermaid + PNG
+├── diagrams/      draw.io + Mermaid + PNG
 ├── screenshots/   142 (L<level>-<no>-<name>.jpg)
 ├── scripts/
 ├── report/        PDF

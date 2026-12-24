@@ -12,18 +12,9 @@ Pendaftaran kegiatan kampus sepi hampir sepanjang waktu lalu melonjak saat dibuk
 
 ## Arsitektur
 
-```mermaid
-flowchart LR
-  U["Browser"] -->|"app."| ALB["ALB + 2 EC2 Nginx"]
-  U -->|"login"| COG["Cognito"]
-  U -->|"api. + JWT"| API["API Gateway"]
-  API --> FN["Lambda events / register / status"]
-  FN --> DB[("DynamoDB")]
-  FN --> Q["SQS + DLQ"]
-  Q --> N["Lambda notifier"]
-  N --> SNS["SNS email"]
-  SCH["EventBridge Scheduler"] --> REM["Lambda reminder"] --> SNS
-```
+![Arsitektur CampusEvent di AWS](diagrams/architecture.png)
+
+Dibuat dengan draw.io (label bahasa Inggris). Sumbernya: [architecture.drawio](diagrams/architecture.drawio).
 
 Rincian per level ada di [docs/id/arsitektur.md](docs/id/arsitektur.md).
 
@@ -157,7 +148,7 @@ Satu request_id terlacak dari register sampai notifier.
 campusevent-serverless-aws/
 ├── README.md, README.en.md
 ├── docs/id/, docs/en/
-├── diagrams/      Mermaid + PNG
+├── diagrams/      draw.io + Mermaid + PNG
 ├── screenshots/   142 (L<level>-<no>-<name>.jpg)
 ├── scripts/
 ├── report/        PDF
